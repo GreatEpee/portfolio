@@ -3,11 +3,11 @@ import { SiteHeader } from "@/components/site-header";
 
 export default function NotFound() {
   return (
-    <div className="bg-band text-band-ink">
-      <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+    <div className="-mb-32 bg-band text-band-ink">
+      <div className="mx-auto max-w-7xl px-5 pb-40 sm:px-8">
         <SiteHeader />
         <main id="main" className="mt-20">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+          <h1 className="text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
             There&apos;s no page here
           </h1>
           <p className="mt-5 text-xl text-band-muted">

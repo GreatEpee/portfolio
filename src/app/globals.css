@@ -10,7 +10,7 @@
   --accent: #0a6246;
   --band: #0c3b2e;
   --band-ink: #f1f6f2;
-  --band-muted: #b4cdc1;
+  --band-muted: #bdd4c9;
   --marigold: #f5b83d;
 }
 
@@ -24,6 +24,47 @@
     --accent: #6fcfa5;
     --band: #0b2f25;
   }
+}
+
+/* Each project has its own colours. They replace the page colours inside its scene. */
+[data-scene] {
+  color: var(--ink);
+}
+
+[data-scene="demura"] {
+  --ground: #a9cbf2;
+  --surface: #d3e4f8;
+  --ink: #0e2036;
+  --muted: #2c4664;
+  --line: #7ea8d8;
+  --accent: #0e2036;
+}
+
+[data-scene="agentic-rag"] {
+  --ground: #1d3029;
+  --surface: #284037;
+  --ink: #eef5f0;
+  --muted: #b3c8bd;
+  --line: #48655a;
+  --accent: #f5b83d;
+}
+
+[data-scene="roman-urdu-translator"] {
+  --ground: #f5b83d;
+  --surface: #ffdf94;
+  --ink: #241a05;
+  --muted: #54400d;
+  --line: #c98f17;
+  --accent: #241a05;
+}
+
+[data-scene="voice-intake"] {
+  --ground: #96382a;
+  --surface: #7c2b1f;
+  --ink: #fff3ec;
+  --muted: #f6d3c6;
+  --line: #b9604f;
+  --accent: #ffd08a;
 }
 
 @theme inline {
@@ -64,4 +105,318 @@
     outline: 3px solid var(--marigold);
     outline-offset: 3px;
   }
+
+  [data-scene="roman-urdu-translator"] :focus-visible {
+    outline-color: var(--ink);
+  }
+}
+
+@layer components {
+  .section-title {
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  /* Keep the lattice quiet behind text. On phones, text covers all of it. */
+  .hero-lattice,
+  .footer-lattice {
+    opacity: 0.38;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-lattice,
+    .footer-lattice {
+      opacity: 1;
+      mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.4) 10%, #000 62%);
+    }
+
+    .footer-lattice {
+      mask-image:
+        linear-gradient(100deg, rgb(0 0 0 / 0.4) 10%, #000 62%),
+        linear-gradient(transparent, #000 45%);
+      mask-composite: intersect;
+    }
+
+    .hero-lattice {
+      mask-image:
+        linear-gradient(100deg, rgb(0 0 0 / 0.4) 10%, #000 62%),
+        linear-gradient(#000 50%, rgb(0 0 0 / 0.4) 72%);
+      mask-composite: intersect;
+    }
+  }
+
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.35em) / 0 2px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .nav-link:hover {
+    background-size: 100% 2px;
+  }
+
+  .sweep {
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+  }
+
+  .sweep:hover {
+    scale: 1.05;
+    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.5);
+  }
+
+  .sweep:active {
+    scale: 0.97;
+  }
+
+  .tilt-area {
+    perspective: 900px;
+  }
+
+  .tilt {
+    transform: rotateY(calc(var(--tilt-x, 0.18) * 34deg)) rotateX(calc(var(--tilt-y, -0.06) * -26deg));
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .tilt-glare {
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 62%) calc((0.5 - var(--tilt-x, 0.4)) * 240%) 0 / 220% 100%;
+    pointer-events: none;
+  }
+
+  .comet {
+    stroke-dasharray: 1 1;
+  }
+
+  .wave > span {
+    flex: 1;
+    border-radius: 99px;
+    background: var(--muted);
+    opacity: 0.6;
+    transition: background-color 0.4s, opacity 0.4s, scale 0.4s;
+  }
+
+  .timeline-track {
+    position: absolute;
+    inset: 3rem auto 3rem 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform-origin: top;
+  }
+
+  .job::before {
+    content: "";
+    position: absolute;
+    left: calc(-2rem - 6px);
+    top: 3.1rem;
+    width: 15px;
+    height: 15px;
+    background: var(--ground);
+    border: 3px solid var(--accent);
+    rotate: 45deg;
+  }
+
+  @media (min-width: 640px) {
+    .job::before {
+      left: calc(-3.5rem - 6px);
+    }
+  }
+
+  .zoom {
+    transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .build:hover .zoom {
+    scale: 1.06;
+  }
+}
+
+/* Scenes stack like cards, only when a whole scene fits on the screen. */
+@media (min-width: 1024px) and (min-height: 860px) {
+  .scene-card {
+    position: sticky;
+    top: calc(1.25rem + var(--index) * 1rem);
+    min-height: calc(100dvh - 6.5rem);
+    display: grid;
+    align-items: center;
+  }
+
+  /* Tabbing back to a covered scene brings it to the front. */
+  .scene-card:has(:focus-visible) {
+    z-index: 1;
+  }
+}
+
+/* Everything below only runs when the visitor wants movement. */
+[data-motion="on"] {
+  scroll-behavior: smooth;
+
+  .word {
+    display: inline-block;
+    white-space: pre;
+    animation: word-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .comet {
+    stroke-dasharray: 0.28 2;
+    stroke-dashoffset: 0.28;
+    animation: comet 0.95s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+  }
+
+  .arrive {
+    animation: arrive 0.4s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .wave[data-speaker="none"] > span {
+    scale: 1 0.12;
+  }
+
+  .wave:not([data-speaker="none"]) > span {
+    background: var(--ink);
+    opacity: 1;
+    animation: speak 0.6s ease-in-out infinite alternate;
+  }
+
+  .wave[data-speaker="Agent"] > span {
+    background: var(--accent);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .unfold {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+      transform-origin: bottom;
+    }
+
+    .fill-bar {
+      animation: fill-bar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+      transform-origin: left;
+    }
+
+    .timeline-track {
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: entry 20% exit 0%;
+    }
+  }
+}
+
+[data-motion="off"] .tilt {
+  transform: none;
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(0.9em) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(-0.6em);
+    opacity: 0;
+  }
+}
+
+@keyframes comet {
+  to {
+    stroke-dashoffset: -1.05;
+  }
+}
+
+@keyframes speak {
+  from {
+    scale: 1 0.18;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(3.5rem);
+    opacity: 0;
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: perspective(1100px) rotateX(-28deg) translateY(4rem) scale(0.9);
+    opacity: 0.2;
+  }
+}
+
+@keyframes fill-bar {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes draw-down {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Opening a project: the whole card grows into the top of the next page. */
+::view-transition-group(.grow),
+::view-transition-group(.travel) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1);
+}
+
+::view-transition-group(.grow) {
+  overflow: clip;
+}
+
+::view-transition-old(.grow),
+::view-transition-new(.grow) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* The new page fades in over the card, so there is never a gap. */
+::view-transition-old(.grow) {
+  animation: none;
+}
+
+::view-transition-new(.grow) {
+  mix-blend-mode: normal;
+  animation: fade-in 0.3s 0.25s both;
+}
+
+/* The title is the same on both pages, so only one copy is shown. */
+::view-transition-old(.travel) {
+  display: none;
+}
+
+::view-transition-new(.travel) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  animation: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+:root[data-motion="off"]::view-transition-group(*),
+:root[data-motion="off"]::view-transition-old(*),
+:root[data-motion="off"]::view-transition-new(*) {
+  animation: none;
 }

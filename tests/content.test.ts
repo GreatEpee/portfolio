@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { experience } from "../src/content/experience.ts";
-import { phrases } from "../src/content/phrases.ts";
+import { phrases, toText } from "../src/content/phrases.ts";
 import { projects, smallBuilds } from "../src/content/projects.ts";
 import { navLinks, profileLinks, site } from "../src/content/site.ts";
 import { getNextProject, getProject } from "../src/lib/projects.ts";
+import { generateMaze, seededRandom, solveMaze } from "../src/lib/maze.ts";
 
 const allText = JSON.stringify([
   site,
@@ -43,6 +44,31 @@ test("projects can be looked up, and 'next' wraps to the start", () => {
   assert.equal(getProject("missing"), undefined);
   const last = projects[projects.length - 1];
   assert.equal(getNextProject(last.slug).slug, projects[0].slug);
+});
+
+test("every linked word has exactly one partner in the other language", () => {
+  for (const phrase of phrases) {
+    const urdu = phrase.urdu.flatMap((token) => token.link ?? []);
+    const english = phrase.english.flatMap((token) => token.link ?? []);
+    assert.equal(new Set(urdu).size, urdu.length, phrase.id);
+    assert.deepEqual([...urdu].sort(), [...english].sort(), phrase.id);
+  }
+});
+
+test("splitting sentences into words kept them intact", () => {
+  assert.equal(toText(phrases[0].urdu), "Chalo koi jugaad lagate hain is masle ka.");
+  assert.equal(toText(phrases[0].english), "Let's figure out a workaround for this problem.");
+  assert.equal(toText(phrases[3].urdu), "Yara usko samjhana deewar se sar phorne wali baat hai.");
+});
+
+test("A* solves the maze by walking only through openings", () => {
+  for (const seed of [1, 7, 42]) {
+    const maze = generateMaze(32, 18, seededRandom(seed));
+    const { path } = solveMaze(maze);
+    assert.equal(path[0], 0);
+    assert.equal(path.at(-1), 32 * 18 - 1);
+    for (let i = 1; i < path.length; i++) assert.ok(maze.open[path[i - 1]].has(path[i]));
+  }
 });
 
 test("the resume file exists", () => {

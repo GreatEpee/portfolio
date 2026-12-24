@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { ProjectLinks } from "@/components/project-links";
 import { ProjectVisual } from "@/components/project-visual";
 import { SiteHeader } from "@/components/site-header";
@@ -28,25 +29,32 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <>
-      <div className="bg-band text-band-ink">
-        <div className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-20">
-          <SiteHeader />
-          <h1 className="mt-14 text-4xl font-bold tracking-tight sm:text-6xl">
-            {project.name}
-          </h1>
-          <p className="mt-5 max-w-[52ch] text-xl leading-snug text-band-muted">
-            {project.summary}
-          </p>
+      <ViewTransition name={`scene-${project.slug}`} share="grow" default="none">
+        <div data-scene={project.slug} className="bg-ground">
+          <div className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
+            <SiteHeader />
+            <div className="mt-14 grid items-center gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+              <div>
+                <ViewTransition name={`title-${project.slug}`} share="travel" default="none">
+                  <h1 className="w-fit text-[clamp(2.75rem,8vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
+                    {project.name}
+                  </h1>
+                </ViewTransition>
+                <p className="mt-6 max-w-[40ch] text-xl leading-snug sm:text-2xl">{project.summary}</p>
+              </div>
+              <ProjectVisual slug={project.slug} />
+            </div>
+          </div>
         </div>
-      </div>
+      </ViewTransition>
       <main
         id="main"
-        className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-5 pt-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_20rem]"
+        className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-5 pt-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_20rem]"
       >
-        <article className="max-w-[65ch] space-y-12">
+        <article className="max-w-[62ch] space-y-14 text-lg">
           {project.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="text-2xl font-bold tracking-tight">{section.heading}</h2>
+            <section key={section.heading} className="reveal">
+              <h2 className="text-3xl font-bold tracking-tight">{section.heading}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph} className="mt-4">
                   {paragraph}
@@ -56,7 +64,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           ))}
         </article>
         <aside className="space-y-8">
-          <ProjectVisual slug={project.slug} />
           <dl className="space-y-4">
             <div>
               <dt className="text-sm text-muted">Context</dt>
@@ -71,7 +78,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </dl>
           <ProjectLinks links={project.links} note={project.note} />
         </aside>
-        <p className="border-t border-line pt-8 lg:col-span-2">
+        <p className="border-t border-line pt-8 text-xl lg:col-span-2">
           Next project:{" "}
           <Link
             href={`/work/${next.slug}`}

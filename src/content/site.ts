@@ -1,6 +1,7 @@
 export const site = {
   name: "Rayyan Hussain",
   title: "Rayyan Hussain, AI Engineer",
+  url: "https://rayyan-hussain.vercel.app",
   description:
     "AI engineer in Pakistan building LLM agents, retrieval systems and the apps around them.",
   headline: "I build AI features and the apps they live in.",

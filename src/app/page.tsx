@@ -8,17 +8,21 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">
-        <section id="work" aria-labelledby="work-title" className="pt-20 sm:pt-28">
-          <h2 id="work-title" className="text-3xl font-bold tracking-tight">
+      <main id="main" className="mx-auto max-w-7xl px-3 sm:px-6">
+        <section id="work" aria-labelledby="work-title" className="pt-24 sm:pt-32">
+          <h2 id="work-title" className="reveal section-title px-2">
             Work
           </h2>
-          {projects.map((project) => (
-            <ProjectFeature key={project.slug} project={project} />
-          ))}
+          <div className="mt-10">
+            {projects.map((project, index) => (
+              <ProjectFeature key={project.slug} project={project} index={index} />
+            ))}
+          </div>
         </section>
-        <SmallBuilds />
-        <ExperienceList />
+        <div className="px-2">
+          <SmallBuilds />
+          <ExperienceList />
+        </div>
       </main>
     </>
   );
