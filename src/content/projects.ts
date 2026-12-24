@@ -127,10 +127,16 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: "Details that mattered",
+        body: [
+          "The first rule against trick instructions was too strict. It refused 3 of 30 real sentences, because \"push this feature quickly\" looks like an order. Telling the model that the text is always a message to someone else cut that to one.",
+        ],
+      },
+      {
         heading: "Results",
         body: [
-          "The first version ran on Llama 3.1 8B. On 30 test sentences covering casual talk, technical work chat, heavy English mixing and slang, it scored 49.02 BLEU and 64.78 chrF, averaging 0.19 seconds each. Groq has since retired that model, so the new one needs its own run.",
-          "Thirty sentences with one reference translation each is a small test. It's enough to compare prompts, not enough to claim it beats another translator.",
+          "On 30 test sentences covering casual talk, technical work chat, heavy English mixing and slang, it scores 57.61 BLEU and 72.53 chrF. The first version, on Llama 3.1 8B, scored 49.02 and 64.78.",
+          "It still gets some slang wrong. Thirty sentences with one reference translation each is also a small test: enough to compare versions, not enough to claim it beats another translator.",
         ],
       },
     ],
