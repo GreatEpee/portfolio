@@ -1,4 +1,4 @@
-import { JaaliBackdrop } from "@/components/jaali-backdrop";
+import { LineBackdrop } from "@/components/line-backdrop";
 import { PhraseCard } from "@/components/phrase-card";
 import { SiteHeader } from "@/components/site-header";
 import { phrases } from "@/content/phrases";
@@ -7,10 +7,10 @@ import { site } from "@/content/site";
 export function Hero() {
   return (
     <div className="relative isolate overflow-hidden bg-band text-band-ink">
-      <JaaliBackdrop className="hero-lattice" />
+      <LineBackdrop className="hero-lines" />
       <div className="mx-auto flex min-h-dvh max-w-7xl flex-col px-5 pb-12 sm:px-8 sm:pb-16">
         <SiteHeader />
-        <h1 className="my-auto max-w-[13ch] py-14 text-[clamp(3rem,9.2vw,8rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
+        <h1 className="my-auto max-w-[17ch] py-14 text-[clamp(2.75rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
           {site.headline.split(" ").map((word, index) => (
             <span key={index} className="word" style={{ animationDelay: `${120 + index * 70}ms` }}>
               {word}{" "}
@@ -26,7 +26,7 @@ export function Hero() {
             ))}
             <a
               href={site.resume}
-              className="sweep mt-3 inline-block rounded-full bg-marigold px-6 py-3 font-bold text-[#0c3b2e]"
+              className="sweep mt-3 inline-block rounded-full bg-glow px-6 py-3 font-bold text-band"
             >
               Resume (PDF)
             </a>

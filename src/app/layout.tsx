@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
-import { motionScript } from "@/lib/motion-script";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -27,11 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={schibsted.variable}
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
-      </head>
       <body className="flex min-h-dvh flex-col font-sans text-[1.0625rem] leading-relaxed antialiased">
         <a
           href="#main"

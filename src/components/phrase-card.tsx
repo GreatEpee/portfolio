@@ -40,7 +40,7 @@ export function PhraseCard({ phrases }: { phrases: Phrase[] }) {
     <div ref={ref}>
       <p
         aria-live={motion ? "off" : "polite"}
-        className="min-h-[3.3em] text-[clamp(1.75rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-tight text-marigold"
+        className="min-h-[3.3em] text-[clamp(1.75rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-tight text-glow"
       >
         <TranslateMorph phrase={phrases[index]} language={language} />
       </p>
@@ -48,7 +48,7 @@ export function PhraseCard({ phrases }: { phrases: Phrase[] }) {
         <button
           type="button"
           onClick={advance}
-          className="cursor-pointer rounded-full border border-band-muted px-5 py-2 hover:border-marigold hover:text-marigold"
+          className="cursor-pointer rounded-full border border-band-muted px-5 py-2 hover:border-glow hover:text-glow"
         >
           {language === "urdu" ? "Translate" : "Another sentence"}
         </button>

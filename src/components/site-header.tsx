@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MotionToggle } from "@/components/motion-toggle";
 import { navLinks, site } from "@/content/site";
 
 export function SiteHeader() {
@@ -19,7 +18,6 @@ export function SiteHeader() {
           ))}
         </ul>
       </nav>
-      <MotionToggle />
     </header>
   );
 }

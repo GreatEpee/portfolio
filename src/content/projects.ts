@@ -66,9 +66,9 @@ export const projects: Project[] = [
   },
   {
     slug: "agentic-rag",
-    name: "Handbook agent",
+    name: "Agentic RAG pipeline",
     summary:
-      "Ask about Valve's employee handbook and it searches the handbook. Ask about anything else and it searches the web.",
+      "A LangGraph agent that decides where to look. Questions about Valve's employee handbook go to a Pinecone vector index. Everything else goes to live web search.",
     context: "Personal project",
     year: "2026",
     stack: ["LangGraph", "Pinecone", "GPT-OSS 20B on Groq", "Tavily", "Streamlit", "Docker"],
@@ -84,7 +84,8 @@ export const projects: Project[] = [
       {
         heading: "How it works",
         body: [
-          "The handbook PDF is split into 82 overlapping pieces, embedded with all-MiniLM-L6-v2 and stored in Pinecone. The agent has two tools: one returns the three closest pieces, the other runs a live web search through Tavily.",
+          "Ingestion splits the handbook PDF into 82 chunks of up to 1,000 characters with a 100 character overlap, embeds them with all-MiniLM-L6-v2 and stores the vectors in Pinecone.",
+          "At question time a ReAct agent built with LangGraph runs GPT-OSS 20B with two tools. One is a similarity search that returns the three closest chunks. The other is a Tavily web search that returns two results. The model calls a tool, reads what comes back, and either calls another or writes the answer.",
           "There is no separate router. The model reads each tool's description and picks, so the wording of those descriptions decides where a question goes.",
         ],
       },

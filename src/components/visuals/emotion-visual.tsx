@@ -1,6 +1,6 @@
 // Results copied from the live demo on 25 December 2026.
 const results = [
-  { text: "I am so glad I came here!", emotion: "Joy", confidence: 1.0, color: "#f5b83d" },
+  { text: "I am so glad I came here!", emotion: "Joy", confidence: 1.0, color: "#8ce0b0" },
   { text: "This is the worst day of my life.", emotion: "Sadness", confidence: 0.97, color: "#7fb0ea" },
   { text: "Omg, I'm so afraid of my sir!", emotion: "Fear", confidence: 1.0, color: "#c79be8" },
 ];

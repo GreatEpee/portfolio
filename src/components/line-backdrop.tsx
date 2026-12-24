@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createJaali } from "@/lib/jaali";
+import { createLineField } from "@/lib/line-field";
 import { useMotion } from "@/lib/motion";
 
-/** Fills its parent with the lattice. The parent needs `relative` and `isolate`. */
-export function JaaliBackdrop({ className = "" }: { className?: string }) {
+/** Fills its parent with moving lines. The parent needs `relative` and `isolate`. */
+export function LineBackdrop({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const motion = useMotion();
 
@@ -13,15 +13,15 @@ export function JaaliBackdrop({ className = "" }: { className?: string }) {
     const canvas = ref.current;
     const area = canvas?.parentElement;
     if (!canvas || !area) return;
-    const jaali = createJaali(canvas);
-    if (!jaali) return;
+    const field = createLineField(canvas, getComputedStyle(canvas).getPropertyValue("--glow").trim());
+    if (!field) return;
 
-    const resizer = new ResizeObserver(() => jaali.resize());
+    const resizer = new ResizeObserver(() => field.resize());
     resizer.observe(canvas);
     if (!motion) return () => resizer.disconnect();
 
     let onScreen = false;
-    const update = () => (onScreen && !document.hidden ? jaali.start() : jaali.stop());
+    const update = () => (onScreen && !document.hidden ? field.start() : field.stop());
     const watcher = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       update();
@@ -30,17 +30,17 @@ export function JaaliBackdrop({ className = "" }: { className?: string }) {
       const box = canvas.getBoundingClientRect();
       return [event.clientX - box.left, event.clientY - box.top] as const;
     };
-    const onMove = (event: PointerEvent) => jaali.point(...position(event));
-    const onDown = (event: PointerEvent) => jaali.ripple(...position(event));
+    const onMove = (event: PointerEvent) => field.point(...position(event));
+    const onDown = (event: PointerEvent) => field.ripple(...position(event));
 
-    // One ring sweeps across as the page opens.
-    jaali.ripple(0, canvas.clientHeight / 2);
+    // One wave sweeps across as the page opens.
+    field.ripple(0, canvas.clientHeight / 2);
     watcher.observe(canvas);
     document.addEventListener("visibilitychange", update);
     area.addEventListener("pointermove", onMove);
     area.addEventListener("pointerdown", onDown);
     return () => {
-      jaali.stop();
+      field.stop();
       resizer.disconnect();
       watcher.disconnect();
       document.removeEventListener("visibilitychange", update);

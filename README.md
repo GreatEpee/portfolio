@@ -29,9 +29,9 @@ A new featured project also needs two things:
 
 ## Movement
 
-No animation library is used. The lattice is a small WebGL shader in `src/lib/jaali.ts`, and most other
-movement is CSS in `src/app/globals.css`. It all stops when a visitor presses pause in the header or has
-asked their device for reduced motion.
+No animation library is used. The moving lines are a small WebGL shader in `src/lib/line-field.ts`, and
+most other movement is CSS in `src/app/globals.css`. It all stops for visitors who have asked their device
+for reduced motion. The bright colour used on green is `--glow` in `globals.css`.
 
 ## Check it
 

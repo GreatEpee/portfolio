@@ -12,7 +12,7 @@ export default function NotFound() {
           </h1>
           <p className="mt-5 text-xl text-band-muted">
             The link may be old.{" "}
-            <Link href="/" className="text-marigold underline underline-offset-4">
+            <Link href="/" className="text-glow underline underline-offset-4">
               Go to the home page
             </Link>
           </p>

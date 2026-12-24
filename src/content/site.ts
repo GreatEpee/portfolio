@@ -1,10 +1,10 @@
 export const site = {
   name: "Rayyan Hussain",
-  title: "Rayyan Hussain, AI Engineer",
+  title: "Rayyan Hussain, Applied AI Engineer",
   url: "https://rayyan-hussain.vercel.app",
   description:
-    "AI engineer in Pakistan building LLM agents, retrieval systems and the apps around them.",
-  headline: "I build AI features and the apps they live in.",
+    "Applied AI engineer in Pakistan working on LLM agents, RAG, voice and vision.",
+  headline: "Applied AI engineer working on agents, RAG, voice and vision.",
   intro: [
     "I'm an AI Automation Intern at Allure Digital, working on a pipeline that turns old WordPress sites into Next.js ones. I studied Computer Science at Bahria University Islamabad.",
     "I'm open to onsite roles in Lahore and Islamabad, and remote roles anywhere.",

@@ -11,7 +11,8 @@
   --band: #0c3b2e;
   --band-ink: #f1f6f2;
   --band-muted: #bdd4c9;
-  --marigold: #f5b83d;
+  --glow: #a5dcff; /* the bright colour on green: buttons, lines, highlights */
+  --trail: #1f78d1;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -46,16 +47,16 @@
   --ink: #eef5f0;
   --muted: #b3c8bd;
   --line: #48655a;
-  --accent: #f5b83d;
+  --accent: var(--glow);
 }
 
 [data-scene="roman-urdu-translator"] {
-  --ground: #f5b83d;
-  --surface: #ffdf94;
-  --ink: #241a05;
-  --muted: #54400d;
-  --line: #c98f17;
-  --accent: #241a05;
+  --ground: #b5e3c6;
+  --surface: #dcf3e4;
+  --ink: #0b2a1f;
+  --muted: #2f5242;
+  --line: #83c39c;
+  --accent: #0b2a1f;
 }
 
 [data-scene="voice-intake"] {
@@ -64,7 +65,7 @@
   --ink: #fff3ec;
   --muted: #f6d3c6;
   --line: #b9604f;
-  --accent: #ffd08a;
+  --accent: #ffd9cd;
 }
 
 @theme inline {
@@ -77,7 +78,7 @@
   --color-band: var(--band);
   --color-band-ink: var(--band-ink);
   --color-band-muted: var(--band-muted);
-  --color-marigold: var(--marigold);
+  --color-glow: var(--glow);
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
 }
 
@@ -102,11 +103,12 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--marigold);
+    outline: 3px solid var(--glow);
     outline-offset: 3px;
   }
 
-  [data-scene="roman-urdu-translator"] :focus-visible {
+  main :focus-visible,
+  [data-scene] :focus-visible {
     outline-color: var(--ink);
   }
 }
@@ -119,27 +121,27 @@
     letter-spacing: -0.035em;
   }
 
-  /* Keep the lattice quiet behind text. On phones, text covers all of it. */
-  .hero-lattice,
-  .footer-lattice {
+  /* Keep the lines quiet behind text. On phones, text covers all of them. */
+  .hero-lines,
+  .footer-lines {
     opacity: 0.38;
   }
 
   @media (min-width: 1024px) {
-    .hero-lattice,
-    .footer-lattice {
+    .hero-lines,
+    .footer-lines {
       opacity: 1;
       mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.4) 10%, #000 62%);
     }
 
-    .footer-lattice {
+    .footer-lines {
       mask-image:
         linear-gradient(100deg, rgb(0 0 0 / 0.4) 10%, #000 62%),
         linear-gradient(transparent, #000 45%);
       mask-composite: intersect;
     }
 
-    .hero-lattice {
+    .hero-lines {
       mask-image:
         linear-gradient(100deg, rgb(0 0 0 / 0.4) 10%, #000 62%),
         linear-gradient(#000 50%, rgb(0 0 0 / 0.4) 72%);
@@ -247,9 +249,30 @@
   }
 }
 
-/* Everything below only runs when the visitor wants movement. */
-[data-motion="on"] {
-  scroll-behavior: smooth;
+/* Everything in here is skipped when the visitor has asked their device for less movement. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .magnet-button {
+    transition: translate 0.7s cubic-bezier(0.25, 1.9, 0.4, 1), box-shadow 0.4s;
+  }
+
+  .magnet-label {
+    transition: translate 0.7s cubic-bezier(0.25, 1.9, 0.4, 1);
+  }
+
+  .magnet[data-pulled] .magnet-button {
+    translate: calc(var(--pull-x) * 0.32) calc(var(--pull-y) * 0.42);
+    transition: translate 0.14s ease-out, box-shadow 0.4s;
+    box-shadow: 0 0 60px -8px var(--glow);
+  }
+
+  .magnet[data-pulled] .magnet-label {
+    translate: calc(var(--pull-x) * 0.04) calc(var(--pull-y) * 0.08);
+    transition: translate 0.14s ease-out;
+  }
 
   .word {
     display: inline-block;
@@ -263,8 +286,12 @@
     animation: comet 0.95s cubic-bezier(0.5, 0, 0.3, 1) forwards;
   }
 
+  .comet-reply {
+    animation-delay: 1.05s;
+  }
+
   .arrive {
-    animation: arrive 0.4s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation: arrive 0.4s 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
   .wave[data-speaker="none"] > span {
@@ -308,10 +335,6 @@
       animation-range: entry 20% exit 0%;
     }
   }
-}
-
-[data-motion="off"] .tilt {
-  transform: none;
 }
 
 @keyframes word-rise {
@@ -415,8 +438,14 @@
   }
 }
 
-:root[data-motion="off"]::view-transition-group(*),
-:root[data-motion="off"]::view-transition-old(*),
-:root[data-motion="off"]::view-transition-new(*) {
-  animation: none;
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
 }

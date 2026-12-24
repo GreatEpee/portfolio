@@ -9,7 +9,7 @@ const ROWS = 18;
 const CELL = 24;
 const FRAME_TIME = 24;
 
-function drawMaze(context: CanvasRenderingContext2D, maze: Maze, cells: number[], path: number[], ink: string) {
+function drawMaze(context: CanvasRenderingContext2D, maze: Maze, cells: number[], path: number[], ink: string, trail: string) {
   const at = (cell: number) => [(cell % COLUMNS) * CELL, Math.floor(cell / COLUMNS) * CELL] as const;
   context.clearRect(0, 0, COLUMNS * CELL, ROWS * CELL);
 
@@ -36,7 +36,7 @@ function drawMaze(context: CanvasRenderingContext2D, maze: Maze, cells: number[]
   context.stroke();
 
   if (path.length > 1) {
-    context.strokeStyle = "#e39a12";
+    context.strokeStyle = trail;
     context.lineWidth = 8;
     context.lineCap = context.lineJoin = "round";
     context.beginPath();
@@ -57,11 +57,13 @@ export function MazeVisual() {
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
     if (!context || !canvas.current) return;
-    const ink = getComputedStyle(canvas.current).color;
+    const style = getComputedStyle(canvas.current);
+    const ink = style.color;
+    const trail = style.getPropertyValue("--trail");
     const maze = generateMaze(COLUMNS, ROWS, seededRandom(seed));
     const { visited, path } = solveMaze(maze);
     if (!motion) {
-      drawMaze(context, maze, visited, path, ink);
+      drawMaze(context, maze, visited, path, ink, trail);
       return;
     }
     if (!inView) return;
@@ -72,7 +74,7 @@ export function MazeVisual() {
       step += 1;
       const searched = Math.min(visited.length, step * searchPerFrame);
       const walked = Math.max(0, (step - Math.ceil(visited.length / searchPerFrame)) * 2);
-      drawMaze(context, maze, visited.slice(0, searched), path.slice(0, walked), ink);
+      drawMaze(context, maze, visited.slice(0, searched), path.slice(0, walked), ink, trail);
       if (walked >= path.length) clearInterval(timer);
     }, FRAME_TIME);
     return () => clearInterval(timer);
