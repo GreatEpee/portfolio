@@ -144,7 +144,7 @@ export const projects: Project[] = [
   },
   {
     slug: "voice-intake",
-    name: "Patient intake by phone",
+    name: "Voice AI intake agent",
     summary:
       "A voice agent that registers a new patient over a phone call and saves the record to a database.",
     context: "Timed exercise with a three-hour budget",
