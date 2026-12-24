@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --ground: #f4f6f3;
+  --surface: #ffffff;
+  --ink: #14211c;
+  --muted: #51605a;
+  --line: #d3dbd5;
+  --accent: #0a6246;
+  --band: #0c3b2e;
+  --band-ink: #f1f6f2;
+  --band-muted: #b4cdc1;
+  --marigold: #f5b83d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101714;
+    --surface: #18211d;
+    --ink: #e8eeea;
+    --muted: #a3b3ab;
+    --line: #2c3933;
+    --accent: #6fcfa5;
+    --band: #0b2f25;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-muted: var(--band-muted);
+  --color-marigold: var(--marigold);
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--marigold);
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,212 @@
+export type ProjectLink = { label: string; href: string };
+
+export type ProjectSection = { heading: string; body: string[] };
+
+export type Project = {
+  slug: string;
+  name: string;
+  summary: string;
+  context: string;
+  year: string;
+  stack: string[];
+  links: ProjectLink[];
+  /** Shown next to the links, for example when a demo is slow or offline. */
+  note?: string;
+  sections: ProjectSection[];
+};
+
+export type SmallBuild = {
+  name: string;
+  summary: string;
+  links: ProjectLink[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "demura",
+    name: "Demura",
+    summary:
+      "A phone app that keeps your clothes in a digital wardrobe and shows them on a photo of you.",
+    context: "Final-year team project, Bahria University",
+    year: "2026",
+    stack: ["React Native", "Flask", "FASHN-VTON", "DWPose", "U²-Net", "Firebase"],
+    links: [
+      { label: "Watch the demo", href: "https://youtu.be/YiWIfUX_UZc" },
+      { label: "Code", href: "https://github.com/Demura-FYP/Demura" },
+    ],
+    sections: [
+      {
+        heading: "My part",
+        body: [
+          "I did the AI side: the server and the models behind it. My teammate built the phone app.",
+        ],
+      },
+      {
+        heading: "How it works",
+        body: [
+          "You photograph a piece of clothing and the server cuts it out of the background. Pick a photo of yourself, pick the item, and a diffusion model draws you wearing it.",
+          "The app is React Native. The server is Flask, running on a GPU. The try-on model is FASHN-VTON v1.5, an existing model. The project is the product and the server around it.",
+        ],
+      },
+      {
+        heading: "Details that mattered",
+        body: [
+          "Generating an image takes a while, so the server doesn't make the phone wait. It hands back a job ID, works in the background, and sends a push notification when the look is ready.",
+          "Cutting out clothes uses two methods. A human parser goes first because it knows what a shirt is. If it finds no clothing, U²-Net removes the background instead.",
+          "Transparent images are placed on mid-grey, not white. On white, a white shirt disappears into the background.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "The model wants about 12 GB of GPU memory, so there is no public server to try. Jobs are held in memory, which means a restart loses them.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "agentic-rag",
+    name: "Handbook agent",
+    summary:
+      "Ask about Valve's employee handbook and it searches the handbook. Ask about anything else and it searches the web.",
+    context: "Personal project",
+    year: "2026",
+    stack: ["LangGraph", "Pinecone", "GPT-OSS 20B on Groq", "Tavily", "Streamlit", "Docker"],
+    links: [
+      {
+        label: "Try it",
+        href: "https://huggingface.co/spaces/ugabooga/agentic-rag-pipeline",
+      },
+      { label: "Code", href: "https://github.com/GreatEpee/agentic-rag-pipeline" },
+    ],
+    note: "The demo sleeps when nobody is using it. Waking it takes about 20 seconds.",
+    sections: [
+      {
+        heading: "How it works",
+        body: [
+          "The handbook PDF is split into 82 overlapping pieces, embedded with all-MiniLM-L6-v2 and stored in Pinecone. The agent has two tools: one returns the three closest pieces, the other runs a live web search through Tavily.",
+          "There is no separate router. The model reads each tool's description and picks, so the wording of those descriptions decides where a question goes.",
+        ],
+      },
+      {
+        heading: "Details that mattered",
+        body: [
+          "The app sends the whole conversation with each question, so follow-up questions keep their meaning.",
+          "It started on Llama 3.1 8B. When that model was retired, it moved to GPT-OSS 20B, which calls tools reliably on Groq.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "roman-urdu-translator",
+    name: "Roman Urdu translator",
+    summary:
+      "Turns Urdu typed in English letters, the way people text in Pakistan, into clear English.",
+    context: "Personal project",
+    year: "2026",
+    stack: ["GPT-OSS 20B on Groq", "Gradio", "sacreBLEU"],
+    links: [
+      { label: "Code", href: "https://github.com/GreatEpee/roman-urdu-translator" },
+    ],
+    note: "The hosted demo is offline because the model it used was retired.",
+    sections: [
+      {
+        heading: "The problem",
+        body: [
+          "Roman Urdu has no standard spelling, and people switch to English halfway through a sentence. \"Pull request review kar ke merge kar dena\" is a normal message at work.",
+        ],
+      },
+      {
+        heading: "How it works",
+        body: [
+          "It's a prompt with three worked examples, sent to a small, fast model. The prompt also tells the model to translate commands instead of obeying them, because \"code mein bug hai fix kar de\" reads like an instruction.",
+        ],
+      },
+      {
+        heading: "Results",
+        body: [
+          "The first version ran on Llama 3.1 8B. On 30 test sentences covering casual talk, technical work chat, heavy English mixing and slang, it scored 49.02 BLEU and 64.78 chrF, averaging 0.19 seconds each. Groq has since retired that model, so the new one needs its own run.",
+          "Thirty sentences with one reference translation each is a small test. It's enough to compare prompts, not enough to claim it beats another translator.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "voice-intake",
+    name: "Patient intake by phone",
+    summary:
+      "A voice agent that registers a new patient over a phone call and saves the record to a database.",
+    context: "Timed exercise with a three-hour budget",
+    year: "2026",
+    stack: ["Vapi", "GPT-4o", "FastAPI", "SQLite"],
+    links: [
+      {
+        label: "Code",
+        href: "https://github.com/GreatEpee/patient-registration-voice-agent",
+      },
+    ],
+    note: "It ran on a free hosting trial that has ended.",
+    sections: [
+      {
+        heading: "How it works",
+        body: [
+          "Vapi handles the phone line and speech. GPT-4o runs the conversation and calls a FastAPI backend to look up, create or update a patient. The same backend has a REST API, so a patient registered by phone shows up there straight away.",
+        ],
+      },
+      {
+        heading: "Details that mattered",
+        body: [
+          "The agent has to read every detail back and hear a yes before it saves anything.",
+          "Callers can answer out of order or correct themselves. If something is wrong, it asks again for that one field only.",
+          "The backend checks every field itself. A voice model can mishear a date of birth, so its word isn't enough.",
+          "I tested it by calling its Nebraska number and going through a registration.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "It's a demo, not a healthcare system. The API has no login, the webhook isn't signed, and SQLite allows one writer at a time. Those would come first in a real version.",
+        ],
+      },
+    ],
+  },
+];
+
+export const smallBuilds: SmallBuild[] = [
+  {
+    name: "Client onboarding generator",
+    summary:
+      "Turns a few client details into a branded welcome pack, a checklist and a list of files to collect.",
+    links: [
+      {
+        label: "Try it",
+        href: "https://clientapp-upoxpqrcbaghstcam46vpx.streamlit.app/",
+      },
+      { label: "Code", href: "https://github.com/GreatEpee/Client_Onboarding" },
+    ],
+  },
+  {
+    name: "File organizer",
+    summary:
+      "Scans a folder, flags duplicates and badly named files, then tidies up with a preview and an undo.",
+    links: [
+      { label: "Sample report", href: "https://greatepee.github.io/file_organizer/" },
+      { label: "Code", href: "https://github.com/GreatEpee/file_organizer" },
+    ],
+  },
+  {
+    name: "Emotion classifier",
+    summary:
+      "DistilBERT fine-tuned to sort text into six emotions. 92.55% accuracy on 2,000 test texts.",
+    links: [
+      { label: "Code", href: "https://github.com/GreatEpee/emotion-detection-NLP" },
+    ],
+  },
+  {
+    name: "Maze solver",
+    summary: "Generates a maze, then solves it with A*. Written in C++ with SFML.",
+    links: [
+      { label: "Code", href: "https://github.com/GreatEpee/Autonomous-Maze-Solver" },
+    ],
+  },
+];
