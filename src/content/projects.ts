@@ -106,9 +106,13 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["GPT-OSS 20B on Groq", "Gradio", "sacreBLEU"],
     links: [
+      {
+        label: "Try it",
+        href: "https://huggingface.co/spaces/ugabooga/roman-urdu-translator",
+      },
       { label: "Code", href: "https://github.com/GreatEpee/roman-urdu-translator" },
     ],
-    note: "The hosted demo is offline because the model it used was retired.",
+    note: "The demo sleeps when nobody is using it. Waking it takes about 20 seconds.",
     sections: [
       {
         heading: "The problem",
@@ -199,6 +203,10 @@ export const smallBuilds: SmallBuild[] = [
     summary:
       "DistilBERT fine-tuned to sort text into six emotions. 92.55% accuracy on 2,000 test texts.",
     links: [
+      {
+        label: "Try it",
+        href: "https://huggingface.co/spaces/ugabooga/emotion-detection",
+      },
       { label: "Code", href: "https://github.com/GreatEpee/emotion-detection-NLP" },
     ],
   },
