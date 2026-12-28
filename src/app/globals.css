@@ -60,12 +60,12 @@
 }
 
 [data-scene="voice-intake"] {
-  --ground: #96382a;
-  --surface: #7c2b1f;
-  --ink: #fff3ec;
-  --muted: #f6d3c6;
-  --line: #b9604f;
-  --accent: #ffd9cd;
+  --ground: #086044;
+  --surface: #064b35;
+  --ink: #f1fbf6;
+  --muted: #c3e6d6;
+  --line: #3b9274;
+  --accent: var(--glow);
 }
 
 @theme inline {
@@ -79,7 +79,8 @@
   --color-band-ink: var(--band-ink);
   --color-band-muted: var(--band-muted);
   --color-glow: var(--glow);
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @layer base {
@@ -114,11 +115,67 @@
 }
 
 @layer components {
+  /* StretchText (stretch-text.tsx) uses the same 110% as its resting width. */
+  .display,
   .section-title {
-    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    font-stretch: 110%;
     font-weight: 800;
-    line-height: 0.95;
+    line-height: 0.97;
     letter-spacing: -0.035em;
+  }
+
+  .section-title {
+    width: fit-content;
+    font-size: clamp(2.7rem, 7.6vw, 6.25rem);
+  }
+
+  .word {
+    position: relative;
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .narrow {
+    font-stretch: 78%;
+  }
+
+  .grow-wide {
+    font-stretch: 118%;
+  }
+
+  .next-project {
+    transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .next-name {
+    font-stretch: 92%;
+    transition: font-stretch 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .next-project:hover .next-name,
+  .next-project:focus-visible .next-name {
+    font-stretch: 118%;
+  }
+
+  .tool-line,
+  .tool-pulse {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tool-line {
+    stroke: rgb(189 212 201 / 0.24);
+    stroke-width: 1.25;
+    transition: stroke 0.35s;
+  }
+
+  .tool-line[data-lit="true"] {
+    stroke: rgb(165 220 255 / 0.75);
+    stroke-width: 2;
+  }
+
+  .tool-pulse {
+    stroke: none;
   }
 
   /* Keep the lines quiet behind text. On phones, text covers all of them. */
@@ -233,6 +290,15 @@
   }
 }
 
+/* On wide screens a section's heading stays beside its text while you read. */
+@media (min-width: 1024px) {
+  .case-heading {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
+
 /* Scenes stack like cards, only when a whole scene fits on the screen. */
 @media (min-width: 1024px) and (min-height: 860px) {
   .scene-card {
@@ -274,9 +340,38 @@
     transition: translate 0.14s ease-out;
   }
 
-  .word {
-    display: inline-block;
-    white-space: pre;
+  .tool-pulse {
+    stroke: #e9f7ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 34 1400;
+    animation: tool-pulse 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  /* A wide, faint copy of the pulse. A blur would smear, because the drawing is stretched. */
+  .tool-halo {
+    stroke: rgb(165 220 255 / 0.3);
+    stroke-width: 8;
+  }
+
+  .pop {
+    animation: pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+    transform-origin: left top;
+  }
+
+  .dots > span {
+    animation: blink 1.2s infinite both;
+  }
+
+  .dots > span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .dots > span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  .word-rise {
     animation: word-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
@@ -315,6 +410,18 @@
       animation-range: entry 0% entry 90%;
     }
 
+    .stretch-in {
+      animation: stretch-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    .grow-wide {
+      animation: grow-wide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
     .unfold {
       animation: unfold linear both;
       animation-timeline: view();
@@ -341,6 +448,49 @@
   from {
     transform: translateY(0.9em) rotate(6deg);
     opacity: 0;
+  }
+}
+
+@keyframes stretch-in {
+  from {
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
+    opacity: 0.15;
+  }
+  to {
+    font-stretch: 122%;
+  }
+}
+
+@keyframes grow-wide {
+  from {
+    font-stretch: 75%;
+  }
+}
+
+@keyframes tool-pulse {
+  from {
+    stroke-dashoffset: 34;
+  }
+  to {
+    stroke-dashoffset: -560;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.7) translateY(0.6em);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 1;
   }
 }
 

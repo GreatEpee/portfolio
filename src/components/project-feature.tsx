@@ -16,7 +16,7 @@ export function ProjectFeature({ project, index }: { project: Project; index: nu
         <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
           <div>
             <ViewTransition name={`title-${project.slug}`} share="travel" default="none">
-              <h3 className="reveal w-fit text-[clamp(2.5rem,6.2vw,5.25rem)] font-extrabold leading-[0.98] tracking-tight">
+              <h3 className="reveal display w-fit text-[clamp(2.25rem,5.4vw,4.6rem)]">
                 {project.name}
               </h3>
             </ViewTransition>

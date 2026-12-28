@@ -1,6 +1,7 @@
 import { LineBackdrop } from "@/components/line-backdrop";
 import { PhraseCard } from "@/components/phrase-card";
 import { SiteHeader } from "@/components/site-header";
+import { StretchText } from "@/components/stretch-text";
 import { phrases } from "@/content/phrases";
 import { site } from "@/content/site";
 
@@ -10,12 +11,8 @@ export function Hero() {
       <LineBackdrop className="hero-lines" />
       <div className="mx-auto flex min-h-dvh max-w-7xl flex-col px-5 pb-12 sm:px-8 sm:pb-16">
         <SiteHeader />
-        <h1 className="my-auto max-w-[17ch] py-14 text-[clamp(2.75rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
-          {site.headline.split(" ").map((word, index) => (
-            <span key={index} className="word" style={{ animationDelay: `${120 + index * 70}ms` }}>
-              {word}{" "}
-            </span>
-          ))}
+        <h1 className="display my-auto py-14 text-[clamp(2.5rem,7.6vw,6.75rem)]">
+          <StretchText text={site.headline} rise />
         </h1>
         <div className="grid items-end gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>

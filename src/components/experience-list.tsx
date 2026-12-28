@@ -3,7 +3,7 @@ import { experience } from "@/content/experience";
 export function ExperienceList() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="pt-28 sm:pt-40">
-      <h2 id="experience-title" className="reveal section-title">
+      <h2 id="experience-title" className="stretch-in section-title">
         Experience
       </h2>
       <ol className="relative mt-12 pl-8 sm:pl-14">

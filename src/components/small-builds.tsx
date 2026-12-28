@@ -38,7 +38,7 @@ const visuals: Record<string, ReactNode> = {
 export function SmallBuilds() {
   return (
     <section aria-labelledby="small-builds-title" className="pt-28 sm:pt-40">
-      <h2 id="small-builds-title" className="reveal section-title">
+      <h2 id="small-builds-title" className="stretch-in section-title">
         Smaller builds
       </h2>
       <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2">

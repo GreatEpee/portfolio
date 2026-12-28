@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { TranslateMorph } from "@/components/translate-morph";
+import { TranslatorBox } from "@/components/translator-box";
 import { phrases, toText } from "@/content/phrases";
 import { useInView, useMotion } from "@/lib/motion";
 
-const messages = [phrases[4], phrases[1], phrases[3]];
+const messages = [phrases[4], phrases[3]];
 
 export function ChatVisual() {
   const [ref, inView] = useInView<HTMLDivElement>(0.5);
-  const [translated, setTranslated] = useState([false, false, false]);
+  const [translated, setTranslated] = useState(messages.map(() => false));
   const [played, setPlayed] = useState(false);
   const motion = useMotion();
 
@@ -44,7 +45,7 @@ export function ChatVisual() {
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-sm text-muted">Tap a message to translate it</p>
+      <TranslatorBox />
     </div>
   );
 }

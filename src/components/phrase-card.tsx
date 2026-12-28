@@ -60,6 +60,7 @@ export function PhraseCard({ phrases }: { phrases: Phrase[] }) {
           >
             Roman Urdu translator
           </Link>
+          . You can type your own there.
         </p>
       </div>
     </div>

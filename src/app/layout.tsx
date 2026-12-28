@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({
+// The width axis lets headings stretch from narrow to wide.
+const monaSans = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-schibsted",
+  axes: ["wdth"],
+  variable: "--font-mona",
 });
 
 export const metadata: Metadata = {
@@ -24,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={schibsted.variable}
+      className={monaSans.variable}
       data-scroll-behavior="smooth"
     >
       <body className="flex min-h-dvh flex-col font-sans text-[1.0625rem] leading-relaxed antialiased">

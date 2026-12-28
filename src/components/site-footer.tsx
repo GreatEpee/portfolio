@@ -6,10 +6,10 @@ const links = [...profileLinks, { label: "Resume (PDF)", href: site.resume }];
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="relative isolate mt-32 overflow-hidden bg-band text-band-ink">
+    <footer id="contact" className="relative isolate mt-28 overflow-hidden bg-band text-band-ink">
       <LineBackdrop className="footer-lines" />
       <div className="mx-auto flex max-w-7xl flex-col justify-end px-5 pb-16 pt-28 sm:px-8 sm:pt-44">
-        <h2 className="text-[clamp(3rem,10vw,8.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
+        <h2 className="stretch-in display w-fit text-[clamp(3rem,10vw,8.5rem)]">
           Contact
         </h2>
         <div className="mt-10">
