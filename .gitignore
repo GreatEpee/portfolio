@@ -46,3 +46,6 @@ next-env.d.ts
 
 # working copies of other repos
 /.repo-fixes/
+
+# Python
+__pycache__/
